@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071b17"><meta name="author" content="Unesswaran A/L Thinakaran"><meta name="description" content="CyberShield checks suspicious links with a Malaysian university focused Random Forest model. URL analysis runs in your browser.">
+  <title>CyberShield | Unesswaran A/L Thinakaran — UPNM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="CyberShield home"><span class="brand-mark"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2.8 36 8.7v12.8c0 10.2-6.6 17.5-16 21.4C10.6 39 4 31.7 4 21.5V8.7L20 2.8Z"/><path d="m12.8 22.4 4.7 4.8 10-10.3"/></svg></span><span>Cyber<span>Shield</span><small>LINK INTELLIGENCE</small></span></a>
+    <nav class="navlinks"><a href="#how">How it works</a><a href="#about">About the model</a></nav>
+    <div class="top-actions"><span class="privacy-pill"><i></i> Private by design</span><button class="lang-button" id="languageButton" aria-label="Switch language">BM <span>↗</span></button></div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A clearer look at every link</div>
+        <h1>Pause before<br>you <em>open.</em></h1>
+        <p class="hero-intro">Check a link with an AI based Random Forest model designed for Malaysian campuses and everyday browsing.</p>
+        <div class="hero-points"><span><b>01</b> Read the real domain</span><span><b>02</b> See why it was flagged</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="art-shield"><svg viewBox="0 0 164 190"><path class="shield-glow" d="M82 8 145 31v51c0 42-25 74-63 94C44 156 19 124 19 82V31L82 8Z"/><path class="shield-line" d="M82 8 145 31v51c0 42-25 74-63 94C44 156 19 124 19 82V31L82 8Z"/><path class="shield-check" d="m53 92 19 19 41-44"/><circle class="shield-dot" cx="123" cy="52" r="4"/></svg><div class="shield-caption">URL<br>ANALYSIS</div></div>
+        <div class="float-card float-domain"><span class="mini-icon">↗</span><span><small>REGISTERED DOMAIN</small><b>Shown clearly</b></span><i class="card-check">✓</i></div>
+        <div class="float-card float-model"><span class="model-bars"><i></i><i></i><i></i><i></i></span><span><small>RANDOM FOREST</small><b>One focused model</b></span></div>
+        <div class="art-note">MALAYSIA · CAMPUS READY</div>
+      </div>
+    </section>
+    <section class="scanner-shell" id="scanner" aria-labelledby="scanTitle">
+      <div class="scanner-head"><div><div class="section-kicker">THE LINK CHECKER <span>•</span> ENGLISH / BM</div><h2 id="scanTitle">What would you like to check?</h2></div><div class="scanner-local"><span class="lock-icon">⌑</span> Your links stay on this device</div></div>
+      <div class="mode-tabs" role="tablist" aria-label="Scanner mode">
+        <button class="mode-tab active" data-mode="single" data-en="One URL" data-ms="Satu URL" role="tab" aria-selected="true"><span class="tab-icon">↗</span><span class="tab-label">One URL</span></button>
+        <button class="mode-tab" data-mode="message" data-en="Paste a message" data-ms="Tampal mesej" role="tab" aria-selected="false"><span class="tab-icon">☷</span><span class="tab-label">Paste a message</span></button>
+        <button class="mode-tab" data-mode="compare" data-en="Compare links" data-ms="Banding pautan" role="tab" aria-selected="false"><span class="tab-icon">⇄</span><span class="tab-label">Compare links</span></button>
+        <button class="mode-tab" data-mode="multiple" data-en="Scan a list" data-ms="Imbas senarai" role="tab" aria-selected="false"><span class="tab-icon">☷</span><span class="tab-label">Scan a list</span></button>
+      </div>
+      <form id="scanForm" novalidate>
+        <div id="singlePanel" class="input-panel"><label for="urlInput">Paste a link to inspect</label><div class="url-entry"><span class="entry-icon">⌁</span><input id="urlInput" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com/sign-in" maxlength="2048"><button type="button" class="clear-input" id="clearInput" aria-label="Clear URL">×</button></div><div class="input-bottom"><span>Only the URL is analyzed. CyberShield never opens it.</span><span id="charCount">0 / 2,048</span></div></div>
+        <div id="messagePanel" class="input-panel hidden"><label for="messageInput">Paste the message containing a link</label><textarea id="messageInput" rows="4" placeholder="Your account needs attention. Review here: https://example.com/verify"></textarea><div class="input-bottom"><span>Links are extracted from the message. The message text is not classified.</span><span id="messageCount">0 / 4,000</span></div></div>
+        <div id="comparePanel" class="input-panel hidden"><div class="compare-inputs"><div><label for="urlA">Link A</label><input id="urlA" type="text" placeholder="https://www.paypal.com"></div><div class="compare-arrow">⇄</div><div><label for="urlB">Link B</label><input id="urlB" type="text" placeholder="https://paypal-login.example"></div></div><div class="input-bottom"><span>Compare domains and model results side by side.</span></div></div>
+        <div id="multiplePanel" class="input-panel hidden"><label for="multipleInput">Paste up to five URLs, one per line</label><textarea id="multipleInput" rows="4" placeholder="https://www.google.com&#10;https://www.wikipedia.org"></textarea><div class="input-bottom"><span>Each link is scanned independently by the same model.</span><span id="multipleCount">0 / 5</span></div></div>
+        <div class="form-footer"><div class="model-note"><span class="pulse-dot"></span><span><b>Random Forest · RF26 Campus</b><small>Local analysis · No page fetch</small></span></div><button class="scan-button" id="scanButton" type="submit"><span>Analyze link</span><span class="button-arrow">↗</span></button></div>
+      </form>
+      <div class="scan-error hidden" id="scanError" role="alert"></div>
+      <div class="results hidden" id="results" aria-live="polite"></div>
+      <div class="scan-progress hidden" id="scanProgress"><span></span><b>Loading the Random Forest into this browser…</b></div>
+    </section>
+    <section class="under-scan" id="how"><div class="under-title"><span>BUILT FOR CLEARER DECISIONS</span><h2>Know what the address is really saying.</h2></div><div class="feature-grid"><article><span class="feature-number">01</span><div class="feature-icon">⌕</div><h3>Find the real domain</h3><p>See the registered domain behind subdomains and long, confusing addresses.</p></article><article><span class="feature-number">02</span><div class="feature-icon">✳</div><h3>Understand the result</h3><p>See the model’s decision, the address it examined, and useful context in plain language.</p></article><article><span class="feature-number">03</span><div class="feature-icon">⌘</div><h3>Made for campus links</h3><p>Includes Malaysian university context and a checked directory of selected campus services.</p></article></div></section>
+    <section class="model-strip" id="about"><div class="model-emblem">RF<span>26</span></div><div class="model-copy"><span>AN AI-BASED PHISHING URL DETECTION USING RANDOM FOREST</span><h2>A focused Random Forest model.</h2><p>CyberShield analyzes URL structure and text patterns. Campus and published domain records can add context. It does not visit the site or verify live page content.</p></div><div class="model-facts"><div><b>144</b><span>decision trees</span></div><div><b>492</b><span>URL features</span></div><div><b>0</b><span>links opened</span></div></div></section>
+    <section class="disclaimer"><span class="disclaimer-mark">i</span><p><b>A scan is a useful signal, not a guarantee.</b> A new or unusual site may need a closer look. Treat unexpected requests for passwords, payment, or one-time codes with care, even when a link appears familiar.</p></section>
+  </main>
+  <div class="project-credit wrap">FINAL YEAR PROJECT BY <strong>UNESSWARAN A/L THINAKARAN</strong> · UNIVERSITI PERTAHANAN NASIONAL MALAYSIA</div>
+  <footer class="footer wrap"><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2.8 36 8.7v12.8c0 10.2-6.6 17.5-16 21.4C10.6 39 4 31.7 4 21.5V8.7L20 2.8Z"/><path d="m12.8 22.4 4.7 4.8 10-10.3"/></svg></span><span>Cyber<span>Shield</span><small>URL PHISHING DETECTION</small></span></a><div class="footer-right"><span>Made for safer link decisions</span><span class="footer-dot">·</span><span>Malaysia</span></div></footer>
+  <div id="printReport" class="print-report"></div>
+</body>
+</html>
